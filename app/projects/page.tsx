@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ProjectList } from "@/components/projects/ProjectList";
-import { SiteHeader } from "@/components/ui/fields";
 import type { ProjectListItem } from "@/lib/projects/schema";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -13,8 +12,7 @@ export default async function ProjectsPage() {
   if (!isSupabaseConfigured) {
     return (
       <>
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-3xl px-4 py-8">
+        <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
           <p className="rounded-lg bg-amber-50 p-4 text-amber-900">저장 기능이 아직 설정되지 않았습니다.</p>
         </main>
       </>
@@ -30,8 +28,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-bold text-slate-900">내 설계</h1>

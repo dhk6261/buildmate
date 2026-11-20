@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { stashForLogin, type StoredResult } from "@/lib/ui/session";
+import { buttonClass } from "@/components/ui/Button";
 
 type Status =
   | { kind: "idle" }
@@ -54,7 +55,7 @@ export function SaveButton({ result }: { result: StoredResult }) {
 
   if (status.kind === "saved") {
     return (
-      <p className="text-sm text-green-800" role="status">
+      <p className="flex h-10 items-center text-sm text-success" role="status">
         저장했습니다.{" "}
         <Link href={`/projects/${status.id}`} className="font-semibold underline">
           저장한 설계 보기
@@ -70,12 +71,12 @@ export function SaveButton({ result }: { result: StoredResult }) {
         onClick={save}
         disabled={status.kind === "saving"}
         aria-busy={status.kind === "saving"}
-        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className={buttonClass("primary", "md")}
       >
         {status.kind === "saving" ? "저장 중…" : "저장"}
       </button>
       {status.kind === "error" && (
-        <p role="alert" className="text-right text-sm text-red-600">
+        <p role="alert" className="max-w-64 text-right text-sm text-danger">
           {status.message}
         </p>
       )}

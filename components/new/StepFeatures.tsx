@@ -1,9 +1,22 @@
 "use client";
 
+import {
+  CalendarDays,
+  Check,
+  Images,
+  LayoutDashboard,
+  MapPin,
+  Megaphone,
+  MessageSquare,
+  Star,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
 import { FEATURE_KEYS } from "@/lib/design-schema";
-import type { FieldErrors, FormState } from "@/lib/ui/form-state";
+import type { FeatureKey, FieldErrors, FormState } from "@/lib/ui/form-state";
 import { FEATURE_INFO } from "@/lib/ui/labels";
 import { ErrorText, Field, errorProps, inputClass } from "@/components/ui/fields";
+import { FieldGroup } from "./FieldGroup";
 
 type Props = {
   state: FormState;
@@ -11,8 +24,19 @@ type Props = {
   update: (patch: Partial<FormState>) => void;
 };
 
+const FEATURE_ICONS: Record<FeatureKey, LucideIcon> = {
+  reservation: CalendarDays,
+  inquiry: MessageSquare,
+  notice_board: Megaphone,
+  menu_management: UtensilsCrossed,
+  gallery_management: Images,
+  map: MapPin,
+  reviews: Star,
+  admin_dashboard: LayoutDashboard,
+};
+
 export function StepFeatures({ state, errors, update }: Props) {
-  const toggle = (key: FormState["features"][number]) =>
+  const toggle = (key: FeatureKey) =>
     update({
       features: state.features.includes(key)
         ? state.features.filter((f) => f !== key)
@@ -20,54 +44,56 @@ export function StepFeatures({ state, errors, update }: Props) {
     });
 
   return (
-    <div className="space-y-5">
-      <fieldset className="min-w-0" {...errorProps("features", errors.features)}>
-        <legend className="mb-1 text-sm font-semibold text-slate-800">
-          필요한 기능<span className="ml-1 text-red-600">*</span>
-        </legend>
-        <p className="mb-3 text-sm text-slate-500">홈페이지에 넣고 싶은 기능을 1개 이상 골라 주세요.</p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {FEATURE_KEYS.map((key) => {
-            const checked = state.features.includes(key);
-            return (
-              <label
-                key={key}
-                className={`flex min-w-0 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
-                  checked ? "border-blue-600 bg-blue-50" : "border-slate-300 bg-white hover:bg-slate-50"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 shrink-0 accent-blue-600"
-                  checked={checked}
-                  onChange={() => toggle(key)}
-                />
-                <span className="min-w-0">
-                  <span className="block font-semibold text-slate-900">{FEATURE_INFO[key].label}</span>
-                  <span className="block text-sm text-slate-600">{FEATURE_INFO[key].description}</span>
-                </span>
-              </label>
-            );
-          })}
-        </div>
-        <ErrorText id="features-error" message={errors.features} />
-      </fieldset>
+    <div className="space-y-6">
+      <FieldGroup title="필요한 기능" description="고른 기능마다 홈페이지에 섹션이 하나씩 생깁니다. 1개 이상 골라 주세요.">
+        <fieldset className="min-w-0" {...errorProps("features", errors.features)}>
+          <legend className="sr-only">
+            필요한 기능 (필수)
+          </legend>
+          <div className="grid gap-2 sm:grid-cols-2 sm:gap-4">
+            {FEATURE_KEYS.map((key) => {
+              const checked = state.features.includes(key);
+              const Icon = FEATURE_ICONS[key];
+              return (
+                <label
+                  key={key}
+                  className={`relative flex min-w-0 cursor-pointer items-start gap-3 rounded-card border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/40 ${
+                    checked ? "border-brand bg-brand-soft" : "border-line bg-surface hover:bg-canvas"
+                  }`}
+                >
+                  <input type="checkbox" className="sr-only" checked={checked} onChange={() => toggle(key)} />
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                      checked ? "bg-brand text-white" : "bg-canvas text-muted"
+                    }`}
+                  >
+                    <Icon size={16} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-ink">{FEATURE_INFO[key].label}</span>
+                    <span className="block break-keep text-sm text-muted">{FEATURE_INFO[key].description}</span>
+                  </span>
+                  {checked && <Check size={16} className="shrink-0 text-brand" aria-hidden="true" />}
+                </label>
+              );
+            })}
+          </div>
+          <ErrorText id="features-error" message={errors.features} />
+        </fieldset>
+      </FieldGroup>
 
-      <Field
-        id="extraRequests"
-        label="추가 요청"
-        hint="목록에 없는 바람이 있으면 적어 주세요. (500자 이내)"
-        error={errors.extraRequests}
-      >
-        <textarea
-          id="extraRequests"
-          className={`${inputClass} min-h-24`}
-          value={state.extraRequests}
-          maxLength={500}
-          onChange={(e) => update({ extraRequests: e.target.value })}
-          {...errorProps("extraRequests", errors.extraRequests)}
-        />
-      </Field>
+      <FieldGroup title="추가 요청" description="목록에 없는 바람이 있으면 적어 주세요. 설계에 함께 반영합니다.">
+        <Field id="extraRequests" label="추가 요청 (500자 이내)" error={errors.extraRequests}>
+          <textarea
+            id="extraRequests"
+            className={`${inputClass} min-h-24`}
+            value={state.extraRequests}
+            maxLength={500}
+            onChange={(e) => update({ extraRequests: e.target.value })}
+            {...errorProps("extraRequests", errors.extraRequests)}
+          />
+        </Field>
+      </FieldGroup>
     </div>
   );
 }

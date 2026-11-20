@@ -5,6 +5,7 @@ import type {
   ROLE_IDS,
   SECTION_TYPES,
   ReferenceAnalysis,
+  BuildDesign,
 } from "@/lib/design-schema";
 
 export const CATEGORY_LABELS: Record<(typeof BUSINESS_CATEGORIES)[number], string> = {
@@ -81,4 +82,12 @@ export const REFERENCE_STATUS_INFO: Record<ReferenceAnalysis["status"], { label:
   blocked: { label: "사이트가 접근을 막음", tone: "warn" },
   js_rendered: { label: "자동으로 읽을 수 없는 페이지 (앱·SNS 등)", tone: "warn" },
   failed: { label: "읽기 실패", tone: "warn" },
+};
+
+export const RISK_LABELS: Record<BuildDesign["phases"][number]["riskFocus"][number], string> = {
+  env_mismatch: "환경 불일치",
+  type_error: "타입 오류",
+  placeholder_left: "임시 문구 남음",
+  plan_drift: "계획 이탈",
+  ops_requirement_missing: "운영 설정 누락",
 };
