@@ -1,6 +1,6 @@
-import { ImageIcon, MapPin, Star } from "lucide-react";
+import { AtSign, ImageIcon, MapPin, Star } from "lucide-react";
 import type { ReactNode } from "react";
-import { BLOCK_LABELS, type BlockKind, type PreviewModel } from "./preview-model";
+import { BLOCK_LABELS, type BlockKind, type PreviewBlockEntry, type PreviewModel } from "./preview-model";
 
 /** 값이 없는 자리를 채우는 회색 막대 */
 export function Bar({ w = "100%", h = 8, className = "" }: { w?: string; h?: number; className?: string }) {
@@ -25,11 +25,11 @@ export function PointButton({ color, children }: { color: string; children: Reac
   );
 }
 
-function Block({ kind, color, children }: { kind: BlockKind; color: string; children: ReactNode }) {
+function Block({ kind, color, title, children }: { kind: BlockKind; color: string; title?: string; children: ReactNode }) {
   return (
     <div className="border-t border-black/5 px-4 py-4" data-preview-block={kind}>
-      <p className="mb-2 text-xs font-bold" style={{ color }}>
-        {BLOCK_LABELS[kind]}
+      <p className="mb-2 break-keep text-xs font-bold" style={{ color }}>
+        {title || BLOCK_LABELS[kind]}
       </p>
       {children}
     </div>
@@ -50,9 +50,100 @@ function ValueOrBar({ value, w }: { value: string; w: string }) {
   return value ? <span className="break-words">{value}</span> : <Bar w={w} className="inline-block align-middle" />;
 }
 
-export function PreviewBlock({ kind, model }: { kind: BlockKind; model: PreviewModel }) {
+function TextOrBars({ value }: { value: string }) {
+  if (value) return <p className="whitespace-pre-line break-keep text-xs leading-relaxed">{value}</p>;
+  return (
+    <div className="space-y-1">
+      <Bar w="95%" />
+      <Bar w="88%" />
+      <Bar w="60%" />
+    </div>
+  );
+}
+
+export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model: PreviewModel }) {
   const color = model.primaryColor;
+  const { kind } = entry;
+  const content = entry.content;
   switch (kind) {
+    case "about":
+      return (
+        <Block kind={kind} color={color} title={content?.heading}>
+          <TextOrBars value={content?.body ?? ""} />
+        </Block>
+      );
+    case "faq":
+      return (
+        <Block kind={kind} color={color} title={content?.heading}>
+          {content && content.items.length > 0 ? (
+            <ul className="divide-y divide-black/5 text-xs">
+              {content.items.slice(0, 4).map((item, i) => (
+                <li key={i} className="py-2 first:pt-0">
+                  <p className="font-semibold">
+                    <span style={{ color }}>Q. </span>
+                    {item.label || <Bar w="70%" className="inline-block align-middle" />}
+                  </p>
+                  {item.detail ? (
+                    <p className="mt-1 line-clamp-2 break-keep opacity-70">{item.detail}</p>
+                  ) : (
+                    <Bar w="85%" h={6} className="mt-1" />
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="space-y-2">
+              {["75%", "60%", "68%"].map((w) => (
+                <li key={w} className="flex items-center gap-2 text-xs font-semibold">
+                  <span style={{ color }}>Q.</span>
+                  <Bar w={w} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Block>
+      );
+    case "sns":
+      return (
+        <Block kind={kind} color={color} title={content?.heading}>
+          <ul className="flex flex-wrap gap-2">
+            {content && content.items.length > 0
+              ? content.items.slice(0, 5).map((item, i) => (
+                  <li
+                    key={i}
+                    className="inline-flex min-w-0 max-w-full items-center gap-1 rounded-full border border-black/10 bg-white px-2 py-1 text-[11px]"
+                  >
+                    <AtSign size={12} className="shrink-0" style={{ color }} aria-hidden="true" />
+                    <span className="min-w-0 truncate">{item.label}</span>
+                  </li>
+                ))
+              : [0, 1, 2].map((i) => (
+                  <li key={i} className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2 py-1">
+                    <AtSign size={12} className="shrink-0 text-black/20" aria-hidden="true" />
+                    <Bar w="48px" h={6} />
+                  </li>
+                ))}
+          </ul>
+        </Block>
+      );
+    case "cta":
+      return (
+        <div className="border-t border-black/5 px-4 py-4" data-preview-block={kind}>
+          <div className="rounded-lg px-4 py-4" style={{ backgroundColor: `${color}1f` }}>
+            <p className="break-keep text-sm font-bold">{content?.heading || <Bar w="50%" h={10} />}</p>
+            <div className="mt-1 text-xs opacity-80">
+              {content?.body ? <p className="break-keep">{content.body}</p> : <Bar w="80%" h={6} className="mt-1" />}
+            </div>
+            <div className="mt-2">
+              {content?.ctaLabel ? (
+                <PointButton color={color}>{content.ctaLabel}</PointButton>
+              ) : (
+                <span aria-hidden="true" className="inline-block h-6 w-16 rounded-md" style={{ backgroundColor: color }} />
+              )}
+            </div>
+          </div>
+        </div>
+      );
     case "reservation":
       return (
         <Block kind={kind} color={color}>

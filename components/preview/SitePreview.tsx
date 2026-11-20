@@ -76,8 +76,8 @@ export function SitePreview({ showNote = true, bodyClassName = "", ...source }: 
             </div>
           </div>
 
-          {model.blocks.map((kind) => (
-            <PreviewBlock key={kind} kind={kind} model={model} />
+          {model.blocks.map((entry) => (
+            <PreviewBlock key={entry.key} entry={entry} model={model} />
           ))}
 
           <PreviewFooter model={model} />
