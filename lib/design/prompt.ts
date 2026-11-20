@@ -6,6 +6,7 @@ import {
   type BusinessInput,
   type ReferenceAnalysis,
 } from "@/lib/design-schema";
+import { sectionContentSpecText } from "./section-content";
 
 export const DESIGN_TOOL_NAME = "submit_build_design";
 
@@ -25,6 +26,12 @@ export const DESIGN_SYSTEM_PROMPT = `너는 웹사이트 구축 설계 아키텍
 - 페이즈 id는 P1부터 순서대로 매긴다. dependsOn에는 자기보다 앞선 페이즈만 넣는다.
 - 완료 조건 id는 "<페이즈id>-C<번호>" 형식이다 (예: P2-C1). 모든 페이즈에 method가 build 또는 typecheck인 완료 조건을 1개 이상 둔다.
 - 글자 수 제한을 지킨다: summary 300자, tagline·heading 60자, 페이지 title 30자, 페이즈 title 40자, goal 200자, task 200자.
+
+## 섹션 content 규격 (자동 검사로 확인된다)
+- 각 섹션의 content에는 아래 규격의 필드 이름만 쓴다. 규격에 없는 필드 이름을 만들지 않는다.
+- 값은 모두 문자열로 쓴다. [문자열]은 문자열 배열, [{ … }]는 객체 배열이며 객체에도 적힌 필드만 쓴다.
+- 값이 없으면 빈 문자열(목록은 빈 배열)로 둔다.
+${sectionContentSpecText()}
 
 ## 내용 원칙
 - siteConfig의 섹션 content에는 입력된 실제 업체 정보(이름, 주소, 영업시간, 가격, 소개 문구 등)를 채운다. 입력에 없는 값(전화번호, 이미지 주소 등)은 빈 문자열로 두고 지어내지 않는다.

@@ -3,6 +3,7 @@ import {
   BusinessInputSchema,
   validateDesignIntegrity,
 } from "../lib/design-schema";
+import { validateSectionContent } from "../lib/design/section-content";
 import { gangneungCafeDesign, gangneungCafeInput } from "../lib/samples/gangneung-cafe";
 
 let failed = false;
@@ -24,6 +25,11 @@ if (!design.success) {
   console.log(`validateDesignIntegrity: 오류 ${errors.length}개`);
   for (const e of errors) console.log(`  - ${e}`);
   if (errors.length > 0) failed = true;
+
+  const contentErrors = validateSectionContent(design.data);
+  console.log(`validateSectionContent: 오류 ${contentErrors.length}개`);
+  for (const e of contentErrors) console.log(`  - ${e}`);
+  if (contentErrors.length > 0) failed = true;
 
   const d = design.data;
   console.log(

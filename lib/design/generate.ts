@@ -10,6 +10,7 @@ import {
 } from "@/lib/design-schema";
 import { getServerEnv } from "@/lib/env";
 import { gangneungCafeDesign } from "@/lib/samples/gangneung-cafe";
+import { validateSectionContent } from "./section-content";
 import { DESIGN_SYSTEM_PROMPT, DESIGN_TOOL_NAME, buildDesignUserPrompt, buildRetryPrompt } from "./prompt";
 
 /** 라우트 maxDuration(60초) 안에 끝나도록 잡은 전체 시간 예산 */
@@ -100,7 +101,8 @@ function checkResponse(response: Anthropic.Message, toolUse: Anthropic.ToolUseBl
       errors: parsed.error.issues.map((i) => `형식 오류 ${i.path.join(".") || "(최상위)"}: ${i.message}`),
     };
   }
-  const integrityErrors = validateDesignIntegrity(parsed.data);
+  // 섹션 content 필드 규격 위반도 무결성 오류로 묶어 같은 재생성 흐름을 탄다.
+  const integrityErrors = [...validateDesignIntegrity(parsed.data), ...validateSectionContent(parsed.data)];
   if (integrityErrors.length > 0) return { errors: integrityErrors.map((e) => `무결성 오류: ${e}`) };
   return { design: parsed.data, errors: [] };
 }

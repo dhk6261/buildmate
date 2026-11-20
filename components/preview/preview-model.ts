@@ -1,4 +1,5 @@
 import type { FEATURE_KEYS, SiteConfig } from "@/lib/design-schema";
+import { contentList, contentText } from "@/lib/design/section-content";
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
 
@@ -108,22 +109,6 @@ const SECTION_BLOCK: Partial<Record<string, BlockKind>> = {
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
-/** 섹션 content의 필드 이름이 정해져 있지 않아, 후보 이름 중 처음으로 값이 있는 것을 쓴다. */
-function pick(record: Record<string, unknown>, keys: string[]): string {
-  for (const key of keys) {
-    const value = text(record[key]);
-    if (value) return value;
-  }
-  return "";
-}
-
-function pickList(record: Record<string, unknown>, keys: string[]): unknown[] {
-  for (const key of keys) {
-    if (Array.isArray(record[key])) return record[key] as unknown[];
-  }
-  return [];
-}
-
 function hostLabel(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -132,28 +117,34 @@ function hostLabel(url: string): string {
   }
 }
 
-function asRecord(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
-}
+type Section = SiteConfig["pages"][number]["sections"][number];
 
-function blockContent(kind: BlockKind, heading: string, content: Record<string, unknown>): BlockContent {
-  const body = pick(content, ["body", "text", "description"]);
-  const ctaLabel = pick(content, ["ctaLabel", "buttonLabel"]);
-  let items: BlockContent["items"] = [];
-  if (kind === "faq") {
-    items = pickList(content, ["items", "questions", "faqs"]).map((item) => {
-      const r = asRecord(item);
-      return { label: pick(r, ["question", "q", "title"]), detail: pick(r, ["answer", "a", "body"]) };
-    });
-  } else if (kind === "sns") {
-    items = pickList(content, ["links", "items", "urls"]).map((item) => {
-      if (typeof item === "string") return { label: hostLabel(item.trim()), detail: item.trim() };
-      const r = asRecord(item);
-      const url = pick(r, ["url", "href"]);
-      return { label: pick(r, ["label", "name", "platform", "title"]) || (url ? hostLabel(url) : ""), detail: url };
-    });
+/** 섹션 값을 블록 내용으로 옮긴다. 필드 이름은 lib/design/section-content.ts 규격만 쓴다. */
+function blockContent(section: Section): BlockContent {
+  const empty: BlockContent = { heading: section.heading.trim(), body: "", items: [], ctaLabel: "" };
+  const c = section.content;
+  switch (section.type) {
+    case "about":
+      return { ...empty, body: contentText("about", c, "body") };
+    case "faq":
+      return {
+        ...empty,
+        items: contentList("faq", c, "items")
+          .map((i) => ({ label: i.question, detail: i.answer }))
+          .filter((i) => i.label || i.detail),
+      };
+    case "sns_links":
+      return {
+        ...empty,
+        items: contentList("sns_links", c, "items")
+          .map((i) => ({ label: i.label || (i.url ? hostLabel(i.url) : ""), detail: i.url }))
+          .filter((i) => i.label || i.detail),
+      };
+    case "cta_banner":
+      return { ...empty, body: contentText("cta_banner", c, "body"), ctaLabel: contentText("cta_banner", c, "ctaLabel") };
+    default:
+      return empty;
   }
-  return { heading: heading.trim(), body, ctaLabel, items: items.filter((i) => i.label || i.detail) };
 }
 
 function fromInput(input: PreviewInput): PreviewModel {
@@ -198,20 +189,17 @@ function fromConfig(config: SiteConfig, pageId?: string): PreviewModel {
   let intro = "";
   let ctaLabel = "";
   for (const section of page.sections) {
-    if (section.type === "hero" && !ctaLabel) ctaLabel = text(section.content.ctaLabel);
-    if (section.type === "hero" && !intro) intro = text(section.content.subheading);
+    if (section.type === "hero" && !ctaLabel) ctaLabel = contentText("hero", section.content, "ctaLabel");
+    if (section.type === "hero" && !intro) intro = contentText("hero", section.content, "subheading");
     const kind = SECTION_BLOCK[section.type];
-    if (kind) blocks.push({ key: section.id, kind, content: blockContent(kind, section.heading, section.content) });
+    if (kind) blocks.push({ key: section.id, kind, content: blockContent(section) });
   }
   // 가격표는 어느 페이지에 있든 메뉴 블록에 쓴다.
   let priceItems: PreviewModel["priceItems"] = [];
   for (const p of config.pages) {
-    const items = p.sections.find((s) => s.type === "menu_price")?.content.items;
-    if (Array.isArray(items)) {
-      priceItems = items.map((item: unknown) => {
-        const r = (item ?? {}) as Record<string, unknown>;
-        return { name: text(r.name), price: text(r.price) };
-      });
+    const menu = p.sections.find((s) => s.type === "menu_price");
+    if (menu) {
+      priceItems = contentList("menu_price", menu.content, "items").map((i) => ({ name: i.name, price: i.price }));
       break;
     }
   }
