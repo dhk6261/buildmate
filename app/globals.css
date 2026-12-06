@@ -39,3 +39,22 @@ body {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
+
+/*
+ * 소상공인 사이트 렌더러(components/site, components/sections)용 토큰.
+ * 실제 값은 SiteConfig.theme에서 lib/theme/to-css-vars.ts가 만든 CSS 변수로 들어온다.
+ */
+@theme inline {
+  --color-site-primary: var(--site-primary);
+  --color-site-on-primary: var(--site-on-primary);
+  --color-site-secondary: var(--site-secondary);
+  --color-site-on-secondary: var(--site-on-secondary);
+  --color-site-bg: var(--site-bg);
+  --color-site-text: var(--site-text);
+  --color-site-muted: var(--site-muted);
+  --color-site-surface: var(--site-surface);
+  --color-site-line: var(--site-line);
+  --color-site-tint: var(--site-tint);
+  --radius-site: var(--site-radius);
+  --font-site: var(--site-font);
+}

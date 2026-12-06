@@ -85,3 +85,10 @@ export function adjustForContrast(fg: string, bg: string, target = MIN_CONTRAST)
   return towardBlack ? BLACK : WHITE;
 }
 
+/** a와 b를 섞는다. t=0이면 a, t=1이면 b */
+export function mixColors(a: string, b: string, t: number): string {
+  const ca = channels(a);
+  const cb = channels(b);
+  return toHex(ca.map((c, i) => c + (cb[i] - c) * t) as [number, number, number]);
+}
+
