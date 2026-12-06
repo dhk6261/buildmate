@@ -89,6 +89,10 @@ export function StartWizard({ step, draft, onDraft, onStep, onDone }: Props) {
 
       <form
         noValidate
+        onKeyDown={(e) => {
+          // 한글 입력 조합 중 Enter는 글자 확정용이므로 다음 단계로 넘기지 않는다
+          if (e.key === "Enter" && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault();
+        }}
         onSubmit={(e) => {
           e.preventDefault();
           next();

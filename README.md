@@ -103,10 +103,26 @@ Supabase 값이 없으면 입력·결과 화면은 그대로 동작하고, 저�
 - [ ] 저장 → `/projects` 목록 → 상세 → 삭제가 된다.
 - [ ] 다른 계정으로는 남의 `/projects/<id>`가 404다 (3-3).
 
+**홈페이지 에디터 (`/editor`, `/preview`)**
+- [ ] 첫 화면(`/`)의 주 버튼 "내 가게 홈페이지 만들기"가 `/editor`로 간다.
+- [ ] `/editor`에서 시작 3단계(가게 종류 → 분위기 → 기본 정보)를 마치면 편집 화면이 나온다. 에디터는 AI를 부르지 않으므로 `DEMO_MODE`·`ANTHROPIC_API_KEY` 값과 상관없이 동작해야 한다.
+- [ ] 편집 화면에서 색·글꼴·구역 순서·글을 바꾸면 오른쪽(휴대폰은 "미리보기" 버튼) 미리보기에 바로 반영되고, 새로고침해도 남아 있다.
+- [ ] "파일로 저장"으로 받은 파일이 `npm run check:site-config -- <파일>`을 통과한다.
+- [ ] 로그인하지 않고 "빌드메이트에 제작 요청"을 누르면 로그인 화면으로 가고, 로그인 링크를 누르면 `/editor`로 돌아와 편집 내용이 그대로 있다. (Redirect URLs에 `/auth/callback`이 없으면 여기서 실패한다)
+- [ ] 로그인한 상태에서 제작 요청 → "담당자가 확인 후 연락드립니다" 화면 → `/projects`에 그 가게가 저장되어 있다. 두 번 빠르게 눌러도 하나만 저장된다.
+- [ ] 휴대폰(375px)에서 `/editor`의 "고치기 / 미리보기" 전환이 되고 가로 스크롤이 없다.
+- [ ] `/preview`에서 분위기 10가지가 모두 열린다. 한글 글꼴(나눔명조·고운돋움·Noto Sans KR)이 실제로 바뀌어 보인다.
+
 ## 6. 폴더 구조
 
 ```
-app/                 화면과 API 라우트 (/new, /result, /login, /projects, /auth/callback, /api/*)
+app/                 화면과 API 라우트 (/editor, /preview, /new, /result, /login, /projects, /auth/callback, /api/*)
+components/editor/   홈페이지 에디터 (start: 시작 3단계, workspace: 편집 패널·미리보기)
+components/site/     site.config.json(SiteConfig)으로 페이지를 그리는 렌더러
+components/sections/ 구역 11종 × 디자인 2가지
+lib/presets/         업종별 디자인 프리셋 10개와 SiteConfig 생성 (근거: docs/design-decisions.md)
+lib/editor/          에디터 상태·자동 저장·제작 요청 변환
+lib/theme/           테마 → CSS 변수, 색 대비 계산, 한글 글꼴
 components/          화면 컴포넌트 (new: 입력 폼, result: 결과 탭, projects: 목록)
 lib/design-schema.ts 입력·출력 스키마, 무결성 검사, 지시문 렌더러
 lib/url/             참고 URL 읽기·분석

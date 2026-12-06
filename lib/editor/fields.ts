@@ -129,6 +129,8 @@ export function hasVisibleContent(section: SiteSection, business: { address?: st
       return list("items", "name");
     case "faq":
       return list("items", "question");
+    case "notice":
+      return list("items", "title");
     case "sns_links":
       return list("items", "url");
     case "hours":

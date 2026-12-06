@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { gangneungCafeDesign } from "@/lib/samples/gangneung-cafe";
+import { getPreset } from "@/lib/presets";
+import { buildSiteConfig } from "@/lib/presets/build-config";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ExampleResultButton } from "./ExampleResultButton";
-import { SitePreview } from "@/components/preview/SitePreview";
+import { PresetThumb } from "@/components/editor/start/PresetThumb";
+
+const HERO_PRESET = getPreset("lodging-forest");
 
 export function Hero() {
   return (
@@ -33,7 +36,17 @@ export function Hero() {
             </Link>
           </p>
         </div>
-        <SitePreview config={gangneungCafeDesign.siteConfig} bodyClassName="max-h-[480px]" />
+        {HERO_PRESET && (
+          <figure className="min-w-0">
+            <PresetThumb config={buildSiteConfig(HERO_PRESET)} height={440} />
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+              <span>예시: 평창 펜션 · {HERO_PRESET.name} 분위기</span>
+              <Link href="/preview" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4">
+                분위기 10가지 미리보기
+              </Link>
+            </figcaption>
+          </figure>
+        )}
       </div>
     </Card>
   );

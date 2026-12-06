@@ -58,7 +58,8 @@ export function Workspace({ initial, requestId, saveNote, onChange, onRequested,
   const panelProps = { config, update };
 
   return (
-    <div className="flex h-[calc(100dvh-4rem)] min-h-0 flex-col">
+    <main className="flex h-[calc(100dvh-4rem)] min-h-0 flex-col">
+      <h1 className="sr-only">{config.business.name} 홈페이지 꾸미기</h1>
       <TopBar
         config={config}
         requestId={requestId}
@@ -92,7 +93,7 @@ export function Workspace({ initial, requestId, saveNote, onChange, onRequested,
               </button>
             ))}
           </div>
-          <div id="edit-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-h-0 flex-1 overflow-y-auto p-4 pb-24 lg:pb-6">
+          <div id="edit-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-h-0 flex-1 scroll-pb-24 overflow-y-auto p-4 pb-24 lg:scroll-pb-6 lg:pb-6">
             {problem && (
               <p role="alert" className="mb-4 rounded-lg border border-danger bg-surface p-3 text-sm text-danger">
                 {problem}
@@ -150,6 +151,6 @@ export function Workspace({ initial, requestId, saveNote, onChange, onRequested,
           </button>
         ))}
       </nav>
-    </div>
+    </main>
   );
 }

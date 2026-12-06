@@ -18,7 +18,7 @@
   --color-ink: #111827;
   --color-muted: #6b7280;
 
-  --color-success: #16a34a;
+  --color-success: #15803d; /* 흰 바탕 글씨 대비 5.0:1 (D3 검수에서 #16a34a 3.3:1 미달로 변경) */
   --color-warning: #d97706;
   --color-danger: #dc2626;
 

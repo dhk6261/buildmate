@@ -28,7 +28,7 @@ export default async function PresetPreviewPage({ params }: { params: Promise<Pa
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
           <p className="min-w-0 break-keep text-ink">
             <span className="font-bold">{preset.name}</span>
-            <span className="text-muted"> · {INDUSTRY_LABELS[preset.industry]} · 예시 가게로 보는 미리보기</span>
+            <span> · {INDUSTRY_LABELS[preset.industry]} · 예시 가게로 보는 미리보기</span>
           </p>
           <nav aria-label="다른 분위기" className="flex flex-wrap gap-2">
             {siblings.map((p) => (
