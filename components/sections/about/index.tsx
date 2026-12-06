@@ -9,7 +9,7 @@ export function AboutSection({ section, ctx }: SectionProps) {
   if (readVariant("about", section.content) === "with-image") {
     return (
       <SectionShell section={section} ctx={ctx}>
-        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+        <div className="grid items-center gap-8 @3xl:grid-cols-2 @3xl:gap-12">
           <SiteImage src="" alt={`${ctx.business.name} 소개 사진`} industry={ctx.industry} aspect="photo" />
           <div className="min-w-0">
             <SectionHeading section={section} />

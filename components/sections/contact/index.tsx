@@ -17,7 +17,7 @@ export function ContactSection({ section, ctx }: SectionProps) {
     return (
       <SectionShell section={section} ctx={ctx}>
         <SectionHeading section={section} />
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="flex flex-col gap-3 @2xl:flex-row @2xl:flex-wrap">
           {tel && (
             <ButtonLink href={tel}>
               <Phone aria-hidden="true" className="size-5" />

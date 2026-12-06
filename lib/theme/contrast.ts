@@ -92,3 +92,18 @@ export function mixColors(a: string, b: string, t: number): string {
   return toHex(ca.map((c, i) => c + (cb[i] - c) * t) as [number, number, number]);
 }
 
+/**
+ * 대비가 모자란 조합을 자동으로 고친다 (에디터 "자동으로 고치기").
+ * 바탕색은 그대로 두고 글씨색·대표색·보조색의 밝기만 조정한다.
+ */
+export function fixTheme(theme: Theme): Theme {
+  const t = { ...theme };
+  t.textColor = adjustForContrast(t.textColor, t.backgroundColor);
+  t.primaryColor = adjustForContrast(t.primaryColor, t.backgroundColor);
+  // 버튼 위 글씨(흰색/검은색 중 나은 쪽)와 4.5:1이 되도록 채운 색을 조정
+  t.primaryColor = adjustForContrast(t.primaryColor, onColor(t.primaryColor));
+  t.secondaryColor = adjustForContrast(t.secondaryColor, onColor(t.secondaryColor));
+  // 버튼 쪽 조정으로 바탕 대비가 다시 낮아졌으면 한 번 더
+  t.primaryColor = adjustForContrast(t.primaryColor, t.backgroundColor);
+  return t;
+}

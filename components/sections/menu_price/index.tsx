@@ -11,7 +11,7 @@ export function MenuPriceSection({ section, ctx }: SectionProps) {
     return (
       <SectionShell section={section} ctx={ctx} wide>
         <SectionHeading section={section} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
           {items.map((item, i) => (
             <li
               key={i}

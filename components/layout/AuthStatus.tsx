@@ -26,7 +26,7 @@ export function AuthStatus() {
     return (
       <Link
         href="/login"
-        className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 text-sm font-semibold text-ink hover:bg-canvas"
+        className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-3 text-sm font-semibold text-ink hover:bg-canvas"
       >
         로그인
       </Link>
@@ -41,7 +41,7 @@ export function AuthStatus() {
       <form action="/auth/signout" method="post">
         <button
           type="submit"
-          className="inline-flex h-8 items-center rounded-lg px-2 text-sm font-semibold text-muted hover:bg-canvas hover:text-ink"
+          className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-muted hover:bg-canvas hover:text-ink"
         >
           로그아웃
         </button>

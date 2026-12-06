@@ -49,7 +49,7 @@ export function LocationMapSection({ section, ctx }: SectionProps) {
   return (
     <SectionShell section={section} ctx={ctx}>
       <SectionHeading section={section} />
-      <div className={split ? "grid items-start gap-8 md:grid-cols-2" : "space-y-8"}>
+      <div className={split ? "grid items-start gap-8 @3xl:grid-cols-2" : "space-y-8"}>
         {mapBlock}
         {details}
       </div>

@@ -8,6 +8,7 @@ import { PRESET_INDUSTRIES, SECTION_VARIANTS, type PresetIndustry, type PresetSe
  * - content.variant: 구역 디자인 변형 id (모든 구역)
  * - content.industry: 업종. 사진이 없을 때 보여 줄 아이콘을 고른다 (hero 구역에만 둔다)
  * - notice의 content.items: [{ title, date, body }] 공지 글 목록
+ * - content.hidden: true면 에디터에서 끈 구역 (렌더러가 건너뛴다)
  */
 
 export type SiteSection = SiteConfig["pages"][number]["sections"][number];
@@ -54,3 +55,7 @@ export function telHref(phone: string): string | null {
   return digits.length >= 7 ? `tel:${digits}` : null;
 }
 
+/** content.hidden: 에디터에서 끈 구역. 렌더러가 건너뛴다 */
+export function isHidden(section: SiteSection): boolean {
+  return section.content.hidden === true;
+}

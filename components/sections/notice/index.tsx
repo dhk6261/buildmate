@@ -13,7 +13,7 @@ export function NoticeSection({ section, ctx }: SectionProps) {
     return (
       <SectionShell section={section} ctx={ctx}>
         <SectionHeading section={section} />
-        <div className="flex items-start gap-4 rounded-site border-2 border-site-primary bg-site-tint p-5 sm:p-6">
+        <div className="flex items-start gap-4 rounded-site border-2 border-site-primary bg-site-tint p-5 @2xl:p-6">
           <Megaphone aria-hidden="true" className="mt-1 size-6 shrink-0 text-site-primary" />
           <div className="min-w-0">
             {first ? (

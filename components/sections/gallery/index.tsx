@@ -11,11 +11,11 @@ export function GallerySection({ section, ctx }: SectionProps) {
   return (
     <SectionShell section={section} ctx={ctx} wide>
       <SectionHeading section={section} />
-      <ul className={`grid grid-cols-2 gap-3 sm:gap-4 ${featured ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+      <ul className={`grid grid-cols-2 gap-3 @2xl:gap-4 ${featured ? "@3xl:grid-cols-4" : "@3xl:grid-cols-3"}`}>
         {items.map((item, i) => {
           const big = featured && i === 0;
           return (
-            <li key={i} className={`min-w-0 ${big ? "col-span-2 md:row-span-2" : ""}`}>
+            <li key={i} className={`min-w-0 ${big ? "col-span-2 @3xl:row-span-2" : ""}`}>
               <figure>
                 <SiteImage
                   src={item.imageUrl}

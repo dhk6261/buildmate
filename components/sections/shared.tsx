@@ -35,7 +35,7 @@ export function SectionShell({ section, ctx, children, wide = false }: SectionPr
       id={section.id}
       data-section-id={section.id}
       aria-labelledby={section.heading ? `${section.id}-title` : undefined}
-      className={`px-5 py-14 sm:px-8 sm:py-20 ${ctx.tone === "surface" ? "bg-site-surface" : "bg-site-bg"}`}
+      className={`px-5 py-14 @2xl:px-8 @2xl:py-20 ${ctx.tone === "surface" ? "bg-site-surface" : "bg-site-bg"}`}
     >
       <div className={`mx-auto w-full ${wide ? "max-w-6xl" : "max-w-5xl"}`}>{children}</div>
     </section>
@@ -47,7 +47,7 @@ export function SectionHeading({ section, center = false }: { section: SiteSecti
   return (
     <h2
       id={`${section.id}-title`}
-      className={`mb-8 text-2xl font-bold leading-snug break-keep text-site-text sm:text-3xl ${center ? "text-center" : ""}`}
+      className={`mb-8 text-2xl font-bold leading-snug break-keep text-site-text @2xl:text-3xl ${center ? "text-center" : ""}`}
     >
       {section.heading}
     </h2>
@@ -115,7 +115,7 @@ export function SiteImage({
   const Icon = industryIcon(industry);
   return (
     <div role="img" aria-label={alt || "사진 자리"} className={`${box} flex items-center justify-center bg-site-tint text-site-primary`}>
-      <Icon aria-hidden="true" className="size-10 sm:size-12" strokeWidth={1.5} />
+      <Icon aria-hidden="true" className="size-10 @2xl:size-12" strokeWidth={1.5} />
     </div>
   );
 }

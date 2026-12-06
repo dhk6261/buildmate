@@ -14,15 +14,15 @@ export function CtaBannerSection({ section, ctx }: SectionProps) {
     <section
       id={section.id}
       data-section-id={section.id}
-      className={`px-5 py-14 sm:px-8 sm:py-20 ${ctx.tone === "surface" ? "bg-site-surface" : "bg-site-bg"}`}
+      className={`px-5 py-14 @2xl:px-8 @2xl:py-20 ${ctx.tone === "surface" ? "bg-site-surface" : "bg-site-bg"}`}
     >
       <div
-        className={`mx-auto flex w-full max-w-5xl flex-col items-start gap-6 rounded-site p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 ${
+        className={`mx-auto flex w-full max-w-5xl flex-col items-start gap-6 rounded-site p-8 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:p-10 ${
           solid ? "bg-site-primary text-site-on-primary" : "border-2 border-site-primary"
         }`}
       >
         <div className="min-w-0">
-          {section.heading && <h2 className="text-2xl font-bold leading-snug break-keep sm:text-3xl">{section.heading}</h2>}
+          {section.heading && <h2 className="text-2xl font-bold leading-snug break-keep @2xl:text-3xl">{section.heading}</h2>}
           <BodyText text={body} className="mt-2" />
         </div>
         {label && href && (

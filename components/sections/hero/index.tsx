@@ -14,11 +14,11 @@ export function HeroSection({ section, ctx }: SectionProps) {
 
   if (readVariant("hero", c) === "split") {
     return (
-      <section id={section.id} data-section-id={section.id} className="bg-site-bg px-5 py-12 sm:px-8 sm:py-20">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-12">
+      <section id={section.id} data-section-id={section.id} className="bg-site-bg px-5 py-12 @2xl:px-8 @2xl:py-20">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 @3xl:grid-cols-2 @3xl:gap-12">
           <div className="min-w-0">
             <p className="mb-3 text-sm font-semibold text-site-primary">{ctx.business.region}</p>
-            <h1 className="text-3xl font-bold leading-tight break-keep text-site-text sm:text-5xl">{title}</h1>
+            <h1 className="text-3xl font-bold leading-tight break-keep text-site-text @2xl:text-5xl">{title}</h1>
             <BodyText text={sub} className="mt-4 text-lg text-site-muted" />
             {ctaLabel && ctaHref && (
               <div className="mt-8">
@@ -37,7 +37,7 @@ export function HeroSection({ section, ctx }: SectionProps) {
     <section
       id={section.id}
       data-section-id={section.id}
-      className={`relative isolate overflow-hidden px-5 py-24 sm:px-8 sm:py-36 ${hasPhoto ? "text-white" : "bg-site-primary text-site-on-primary"}`}
+      className={`relative isolate overflow-hidden px-5 py-24 @2xl:px-8 @2xl:py-36 ${hasPhoto ? "text-white" : "bg-site-primary text-site-on-primary"}`}
     >
       {hasPhoto ? (
         <>
@@ -47,11 +47,11 @@ export function HeroSection({ section, ctx }: SectionProps) {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />
         </>
       ) : (
-        <Icon aria-hidden="true" strokeWidth={1} className="absolute -right-10 -bottom-10 -z-10 size-64 opacity-15 sm:size-96" />
+        <Icon aria-hidden="true" strokeWidth={1} className="absolute -right-10 -bottom-10 -z-10 size-64 opacity-15 @2xl:size-96" />
       )}
       <div className="mx-auto w-full max-w-5xl">
         <p className="mb-3 text-sm font-semibold">{ctx.business.region}</p>
-        <h1 className="max-w-3xl text-3xl font-bold leading-tight break-keep sm:text-5xl">{title}</h1>
+        <h1 className="max-w-3xl text-3xl font-bold leading-tight break-keep @2xl:text-5xl">{title}</h1>
         <BodyText text={sub} className="mt-4 text-lg" />
         {ctaLabel && ctaHref && (
           <div className="mt-8">
