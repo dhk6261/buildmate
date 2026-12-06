@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check:sample": "tsx scripts/check-sample.ts"
+    "check:sample": "tsx scripts/check-sample.ts",
+    "check:presets": "tsx scripts/check-presets.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
