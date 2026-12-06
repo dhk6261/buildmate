@@ -1,5 +1,6 @@
 "use client";
 
+import { Paintbrush } from "lucide-react";
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { loadResult, type ResultData, type StoredResult } from "@/lib/ui/session";
 import { SitePreview } from "@/components/preview/SitePreview";
@@ -47,7 +48,19 @@ export function ResultView() {
     );
   }
 
-  return <ResultTabs result={result} actions={<SaveButton result={result} />} />;
+  return (
+    <ResultTabs
+      result={result}
+      actions={
+        <>
+          <ButtonLink href="/edit?from=result">
+            <Paintbrush size={16} aria-hidden="true" /> 이 설계로 직접 꾸미기
+          </ButtonLink>
+          <SaveButton result={result} />
+        </>
+      }
+    />
+  );
 }
 
 /** 결과 대시보드. /result와 /projects/[id]가 함께 쓴다. */

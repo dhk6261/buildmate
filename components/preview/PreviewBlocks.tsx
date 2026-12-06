@@ -146,7 +146,7 @@ export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model
       );
     case "reservation":
       return (
-        <Block kind={kind} color={color}>
+        <Block kind={kind} color={color} title={content?.heading}>
           <div className="mb-2 grid grid-cols-2 gap-2">
             <FormFields rows={1} />
             <FormFields rows={1} />
@@ -159,7 +159,7 @@ export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model
       );
     case "inquiry":
       return (
-        <Block kind={kind} color={color}>
+        <Block kind={kind} color={color} title={content?.heading}>
           <FormFields rows={2} />
           <span aria-hidden="true" className="mt-2 block h-12 rounded border border-black/10 bg-white" />
           <div className="mt-2">
@@ -169,7 +169,17 @@ export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model
       );
     case "notice":
       return (
-        <Block kind={kind} color={color}>
+        <Block kind={kind} color={color} title={content?.heading}>
+          {content && content.items.length > 0 ? (
+            <ul className="space-y-1 text-xs">
+              {content.items.slice(0, 4).map((item, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+                  <span className="min-w-0 truncate">{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
           <ul className="space-y-2">
             {["70%", "55%", "62%"].map((w) => (
               <li key={w} className="flex items-center gap-2">
@@ -178,11 +188,12 @@ export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model
               </li>
             ))}
           </ul>
+          )}
         </Block>
       );
     case "menu":
       return (
-        <Block kind={kind} color={color}>
+        <Block kind={kind} color={color} title={content?.heading}>
           {model.priceItems.length > 0 ? (
             <ul className="divide-y divide-black/5 text-xs">
               {model.priceItems.slice(0, 6).map((p, i) => (
@@ -207,7 +218,7 @@ export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model
       );
     case "gallery":
       return (
-        <Block kind={kind} color={color}>
+        <Block kind={kind} color={color} title={content?.heading}>
           <div className="grid grid-cols-3 gap-1">
             {Array.from({ length: 6 }, (_, i) => (
               <span key={i} aria-hidden="true" className="flex aspect-square items-center justify-center rounded bg-black/5 text-black/20">
@@ -219,7 +230,7 @@ export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model
       );
     case "map":
       return (
-        <Block kind={kind} color={color}>
+        <Block kind={kind} color={color} title={content?.heading}>
           <div className="flex h-20 items-center justify-center rounded bg-black/5" aria-hidden="true">
             <MapPin size={20} style={{ color }} />
           </div>
@@ -230,7 +241,7 @@ export function PreviewBlock({ entry, model }: { entry: PreviewBlockEntry; model
       );
     case "reviews":
       return (
-        <Block kind={kind} color={color}>
+        <Block kind={kind} color={color} title={content?.heading}>
           <div className="grid grid-cols-2 gap-2">
             {[0, 1].map((i) => (
               <div key={i} className="space-y-1 rounded border border-black/5 bg-white p-2">

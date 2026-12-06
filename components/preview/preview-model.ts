@@ -18,7 +18,10 @@ export type PreviewInput = {
 };
 
 /** config를 넘길 때 pageId를 주면 그 페이지의 섹션만 그린다. 없으면 홈(첫 페이지)을 그린다. */
-export type PreviewSource = { input: PreviewInput } | { config: SiteConfig; pageId?: string };
+export type PreviewSource =
+  | { input: PreviewInput }
+  | { config: SiteConfig; pageId?: string }
+  | { model: PreviewModel };
 
 export type BlockKind =
   | "reservation"
@@ -225,5 +228,6 @@ function fromConfig(config: SiteConfig, pageId?: string): PreviewModel {
 }
 
 export function toPreviewModel(source: PreviewSource): PreviewModel {
+  if ("model" in source) return source.model;
   return "config" in source ? fromConfig(source.config, source.pageId) : fromInput(source.input);
 }

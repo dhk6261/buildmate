@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import { gangneungCafeDesign } from "@/lib/samples/gangneung-cafe";
+import { normalize, withNav } from "@/lib/editor/model-ops";
+import { EDITOR_TEMPLATES } from "@/lib/samples/editor-templates";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ExampleResultButton } from "./ExampleResultButton";
@@ -11,22 +12,25 @@ export function Hero() {
       <div className="grid w-full items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <div className="min-w-0">
           <p className="mb-4 inline-flex rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
-            강원 소상공인 홈페이지 설계 도우미
+            강원 소상공인 홈페이지 제작 도우미
           </p>
           <h1 className="break-keep text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-5xl">
-            가게 정보만 입력하면, 홈페이지 설계도와 AI 구축 지시문이 나옵니다
+            우리 가게 홈페이지, 직접 꾸미고 제작·배포는 맡기세요
           </h1>
           <p className="mt-4 break-keep text-base text-muted sm:text-lg">
-            필요한 페이지·데이터·기술 스택을 정리하고, AI 코딩 도구에 붙여넣을 단계별 지시문까지 만들어 드립니다.
+            펜션·소매점·도매업체처럼 정보를 알리는 홈페이지가 필요한 곳을 위해, 업종별 틀에서 글·색·섹션을 직접 고르면 빌드메이트 팀이 AI로 빠르게 완성해 배포까지 해 드립니다.
           </p>
-          <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:gap-4">
-            <ButtonLink href="/new" size="lg">
-              설계 시작하기 <ArrowRight size={18} aria-hidden="true" />
+          <div className="mt-8 flex flex-col flex-wrap gap-2 sm:flex-row sm:gap-4">
+            <ButtonLink href="/edit" size="lg">
+              직접 꾸미기 시작 <ArrowRight size={18} aria-hidden="true" />
+            </ButtonLink>
+            <ButtonLink href="/new" size="lg" variant="secondary">
+              AI 설계부터 받기
             </ButtonLink>
             <ExampleResultButton />
           </div>
         </div>
-        <SitePreview config={gangneungCafeDesign.siteConfig} bodyClassName="max-h-[480px]" />
+        <SitePreview model={withNav(normalize(EDITOR_TEMPLATES[0].model))} showNote={false} bodyClassName="max-h-[480px]" />
       </div>
     </Card>
   );

@@ -3,7 +3,8 @@ import { AuthStatus } from "./AuthStatus";
 import { Container } from "./Container";
 
 const NAV = [
-  { href: "/new", label: "새 설계" },
+  { href: "/edit", label: "직접 꾸미기" },
+  { href: "/new", label: "AI 설계" },
   { href: "/projects", label: "내 설계" },
 ];
 
@@ -13,7 +14,7 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex min-w-0 items-baseline gap-2">
           <span className="shrink-0 text-lg font-bold text-brand">빌드메이트</span>
-          <span className="hidden truncate text-xs text-muted sm:inline">강원 소상공인 홈페이지 설계 도우미</span>
+          <span className="hidden truncate text-xs text-muted sm:inline">강원 소상공인 홈페이지 제작 도우미</span>
         </Link>
         <nav aria-label="주요 메뉴" className="flex shrink-0 items-center gap-1 sm:gap-2">
           {NAV.map((item) => (
