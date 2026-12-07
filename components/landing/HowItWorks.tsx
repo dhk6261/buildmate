@@ -1,18 +1,20 @@
-import { ClipboardPaste, PenLine, Sparkles } from "lucide-react";
+import { Palette, Send, SlidersHorizontal, Store } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
+/** 에디터(/editor) 실제 흐름: 시작 단계(가게 정보 → 분위기 → 기본 정보) → 꾸미기 → 제작 요청 */
 const STEPS = [
-  { icon: PenLine, title: "가게 정보 입력", body: "업종·지역·소개, 메뉴와 가격, 필요한 기능을 고르고 참고할 사이트 주소를 넣습니다." },
-  { icon: Sparkles, title: "설계 자동 생성", body: "페이지 구성, 저장할 데이터, 기술 스택을 AI가 정리하고 서로 맞는지 자동으로 검사합니다." },
-  { icon: ClipboardPaste, title: "단계별 지시문 붙여넣기", body: "페이즈별 지시문을 복사해 AI 코딩 도구에 붙여넣고, 완료 조건을 확인하며 한 단계씩 진행합니다." },
+  { icon: Store, title: "가게 정보 입력", body: "업종 5가지 중 하나를 고르고, 가게 이름·시군·한 줄 소개를 적습니다." },
+  { icon: Palette, title: "분위기 고르기", body: "업종에 맞춘 디자인 10가지 중 마음에 드는 것을 고릅니다." },
+  { icon: SlidersHorizontal, title: "직접 꾸미기", body: "색상·글꼴·구역 순서·문구를 바꾸고 바로 미리보기로 확인합니다." },
+  { icon: Send, title: "제작 요청하기", body: "꾸민 디자인을 빌드메이트 팀이 다듬어 실제 홈페이지로 만들고 공개합니다." },
 ];
 
 export function HowItWorks() {
   return (
     <section aria-labelledby="how-title">
-      <SectionTitle id="how-title" title="이렇게 작동합니다" description="코드를 몰라도 세 단계면 홈페이지 구축을 시작할 수 있습니다." />
-      <ol className="grid gap-4 md:grid-cols-3">
+      <SectionTitle id="how-title" title="이렇게 작동합니다" description="코딩을 몰라도 고르고 꾸미기만 하면 우리 가게 홈페이지가 완성됩니다." />
+      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((step, i) => (
           <Card as="li" key={step.title} className="p-6">
             <div className="mb-4 flex items-center gap-2">
