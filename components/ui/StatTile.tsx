@@ -25,7 +25,7 @@ export function StatTile({ label, value, before, detail, icon }: StatTileProps) 
         </p>
       )}
       <p className="break-words text-2xl font-bold tabular-nums text-ink">{value}</p>
-      {detail && <p className="mt-1 break-words text-sm text-muted">{detail}</p>}
+      {detail && <p className="mt-1 break-keep break-words text-sm text-muted">{detail}</p>}
     </div>
   );
 }
